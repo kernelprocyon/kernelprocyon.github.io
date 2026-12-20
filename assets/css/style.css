@@ -16,7 +16,7 @@ body {
     line-height: 1.5;
     color: #282828;
     min-height: 100dvh;
-    background: linear-gradient(#21b0b8 6vh, #951c69 60vh), #f1f1f1;
+    background: linear-gradient(#21b0b8 6vh, #951c69 60vh, #C5583E 86vh, #F49413), #f1f1f1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -67,10 +67,11 @@ ul, ol {
 .card header h1 {
     font-family: 'roboto condensed', sans-serif;
     font-weight: normal;
+    margin-top: 8px;
 }
 
 .links-container {
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
 .links-container ul {
