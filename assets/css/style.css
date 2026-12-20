@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root {
+    --img-size: 130px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,8 +15,8 @@ body {
     font-size: 16px;
     line-height: 1.5;
     color: #282828;
-    min-height: 100vh;
-    background: linear-gradient(#21b0b8, #951c69), #f1f1f1;
+    min-height: 100dvh;
+    background: linear-gradient(#21b0b8 6vh, #951c69 60vh), #f1f1f1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -29,8 +33,9 @@ ul, ol {
 }
 
 .card {
-    background-color: #f1f1f1;
-    padding: 20px;
+    --card-padding: 24px;
+    background-color: #fff;
+    padding: var(--card-padding);
     border-radius: 8px;
     width: 400px;
     box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
@@ -44,7 +49,7 @@ ul, ol {
 
 .avatar {
     position: relative;
-    height: 42px;
+    height: calc(var(--img-size) / 2 - var(--card-padding));
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -53,8 +58,9 @@ ul, ol {
 
 .avatar img {
     position: absolute;
+    width: var(--img-size);
     border-radius: 50%;
-    border: 2px solid #f1f1f1;
+    border: 2px solid #fff;
     bottom: 0px;
 }
 
@@ -71,8 +77,8 @@ ul, ol {
     display: flex;
     flex-flow: row wrap;
     justify-content: center;
-    column-gap: 10px;
-    row-gap: 8px;
+    column-gap: 12px;
+    row-gap: 12px;
 }
 
 .links-container a[href] {
@@ -85,7 +91,22 @@ ul, ol {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 1px 2px rgba(0, 0, 0, 0.24);
+    transition: all 180ms ease;
+    box-shadow:
+        0px 1px 3px rgba(0, 0, 0, 0.08),
+        0px 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+.links-container a[href]:hover {
+    box-shadow:
+        0px 2px 5px rgba(0, 0, 0, 0.08),
+        0px 6px 14px rgba(0, 0, 0, 0.17);
+    transform: translateY(-1px);
+}
+
+.links-container a[href]:active {
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.15);
+    transform: translateY(1px);
 }
 
 .links-container a[href]::before {
